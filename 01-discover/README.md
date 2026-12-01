@@ -28,7 +28,7 @@
 
 | 技能 | 什么时候用它 |
 | --- | --- |
-| [`product-kickoff`](product-kickoff/) | 新系统立项、拆一期范围、找开源底座、写产品需求文档，或把需求转成可交互 UI 原型时 |
+| [`product-kickoff`](product-kickoff/) | 新系统立项、摆清人工与系统流程、拆一期范围、找开源底座、写产品需求文档，或需要带异常分支的 Web / APP / H5 交互原型时 |
 | [`pain-point-discovery`](pain-point-discovery/) | 有人说"这个需求很痛"、你准备开工但拿不出付费证据时 |
 | [`brainstorming`](brainstorming/) | 想法还很模糊、需要发散和澄清时 —— **任何创造性工作的硬性前置门槛** |
 | [`project-planner`](project-planner/) | 想法已经清楚，要转成提案 / Issue / 缺陷报告时 |

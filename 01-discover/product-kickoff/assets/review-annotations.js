@@ -48,12 +48,16 @@
       pair.card.toggleAttribute('data-review-active', selected);
       if (!visible || narrow.matches || modalOpen) continue;
       const from = visibleBox(pair.target), to = visibleBox(pair.card);
-      if (!from || !to || from.right >= to.left) continue;
-      const x = (from.right + to.left) / 2, y = (from.mid + to.mid) / 2;
-      const group = svg('g', { opacity: selected ? 1 : active ? 0.35 : 0.75 });
+      const badge = pair.card.querySelector('.review-number');
+      const badgeBox = badge && visibleBox(badge);
+      if (!from || !to || !badgeBox || from.right >= to.left) continue;
+      const x = from.right, y = from.mid;
+      const bend = (x + to.left) / 2, endY = badgeBox.mid;
+      const group = svg('g', { 'data-review-link': pair.key, opacity: selected ? 1 : active ? 0.35 : 0.8 });
       group.append(
-        svg('path', { d: `M${from.right} ${from.mid} C${x} ${from.mid} ${x} ${to.mid} ${to.left} ${to.mid}`, fill: 'none', stroke: ink, 'stroke-width': selected ? 2.4 : 1.5 }),
+        svg('path', { d: `M${x} ${y} C${bend} ${y} ${bend} ${endY} ${to.left} ${endY}`, fill: 'none', stroke: ink, 'stroke-width': selected ? 2.4 : 1.5 }),
         svg('circle', { cx: x, cy: y, r: 9, fill: ink, stroke: 'white', 'stroke-width': 1 }),
+        svg('circle', { cx: to.left, cy: endY, r: 3, fill: ink, stroke: 'white', 'stroke-width': 1 }),
       );
       const label = svg('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: 'white', 'font-size': 10, 'font-weight': 700 });
       label.textContent = pair.number;
